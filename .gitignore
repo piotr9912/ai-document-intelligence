@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.xlsx
+*.pdf
+*.jpg
+*.jpeg
+*.png
+.env
+.ruff_cache/

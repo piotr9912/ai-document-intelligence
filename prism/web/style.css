@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f2f5f6;
+  color: #172f39;
+  font: 14px/1.45 system-ui;
+}
+.wrap {
+  width: min(1150px, 94%);
+  margin: auto;
+}
+.row,
+header b,
+.review {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  background: #112e39;
+  color: white;
+}
+header .row {
+  height: 72px;
+}
+header b {
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+header span {
+  border-left: 1px solid #607884;
+  padding-left: 18px;
+  color: #c4d2d7;
+}
+header small {
+  margin-left: auto;
+  color: #99e8d4;
+}
+.heading,
+.head,
+.foot {
+  justify-content: space-between;
+}
+.heading {
+  margin: 27px 0 19px;
+}
+.eyebrow {
+  font-size: 11px;
+  color: #287168;
+  letter-spacing: 2px;
+  font-weight: 750;
+}
+h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -1.35px;
+  margin: 2px 0;
+}
+button,
+a,
+input:not([type="checkbox"]) {
+  background: white;
+  border: 1px solid #cdd9dd;
+  border-radius: 9px;
+  color: #244450;
+  padding: 11px 15px;
+  font: 600 14px system-ui;
+}
+a,
+button {
+  cursor: pointer;
+  text-decoration: none;
+}
+a:hover,
+button:hover {
+  border-color: #087766;
+}
+.primary {
+  background: #096b5e;
+  color: white;
+  border: 1px solid #096b5e;
+}
+.primary:hover {
+  background: #085550;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.toolbar {
+  background: white;
+  padding: 13px 18px;
+  border: 1px solid #dce5e7;
+  border-radius: 12px;
+  gap: 9px;
+}
+.toolbar button,
+.foot button,
+.foot a,
+td button {
+  font-size: 13px;
+  padding: 8px 11px;
+}
+.toolbar .chosen {
+  background: #dff5ee;
+  color: #086455;
+  border-color: #98d9c6;
+}
+.toolbar label:first-of-type {
+  margin-left: auto;
+}
+input[type="checkbox"] {
+  accent-color: #087263;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+#status {
+  margin: 13px 2px;
+  color: #436472;
+  overflow-wrap: anywhere;
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 20px;
+}
+section {
+  border: 1px solid #dbe3e6;
+  background: white;
+  min-width: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.head {
+  padding: 18px 22px;
+  border-bottom: 1px solid #e1eaeb;
+}
+.head span {
+  background: #e8f4f4;
+  color: #22645b;
+  padding: 5px 10px;
+  font-weight: 650;
+  font-size: 12px;
+  border-radius: 20px;
+}
+h2 {
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: -0.4px;
+}
+#paper {
+  background: #e4eaed;
+  padding: 18px;
+  overflow: auto;
+  max-height: 590px;
+}
+img {
+  width: 100%;
+  max-width: 398px;
+  display: block;
+  margin: auto;
+  box-shadow: 0 3px 12px #29415519;
+}
+img[hidden] {
+  display: none;
+}
+img.large {
+  width: 850px;
+  max-width: none;
+}
+.inside {
+  padding: 20px 24px;
+}
+#form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px 15px;
+}
+.field {
+  min-width: 0;
+}
+label {
+  font-weight: 550;
+  font-size: 13px;
+}
+.field input {
+  width: 100%;
+  margin-top: 5px;
+}
+.field button {
+  border: 0;
+  color: #34716c;
+  font-size: 11px;
+  padding: 3px 0;
+}
+.field small {
+  color: #ac402b;
+  display: block;
+}
+.field .invalid {
+  border-color: #b35538;
+  background: #fff9f5;
+}
+.review {
+  margin: 20px 0 13px;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+#approve {
+  width: 100%;
+}
+#balance {
+  margin-top: 19px;
+  border-radius: 9px;
+  padding: 13px;
+  background: #e6f6ef;
+  color: #116557;
+  font-weight: 600;
+}
+.head span.bad,
+#balance.bad {
+  background: #fff1e3;
+  color: #994224;
+}
+p,
+footer {
+  font-size: 13px;
+  color: #536d76;
+}
+details,
+.foot {
+  padding: 13px 22px;
+}
+summary {
+  cursor: pointer;
+}
+li {
+  padding: 5px;
+  overflow-wrap: anywhere;
+}
+li.active {
+  background: #fff1bf;
+}
+ol {
+  max-height: 240px;
+  overflow: auto;
+}
+.bottom,
+footer {
+  margin: 20px 0;
+}
+.bottom p {
+  padding: 0 22px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 12px 22px;
+  border-bottom: 1px solid #edf2f4;
+}
+th {
+  font-size: 12px;
+  color: #546a75;
+  background: #f9fbfc;
+}
+@media (max-width: 850px) {
+  .cols {
+    grid-template-columns: 100%;
+  }
+  .toolbar label:first-of-type {
+    margin-left: 0;
+  }
+  header span {
+    display: none;
+  }
+  .inside,
+  .head {
+    padding: 14px;
+  }
+  #paper {
+    max-height: 430px;
+  }
+  .toolbar {
+    padding: 10px;
+  }
+  .field input {
+    padding: 9px 6px;
+  }
+  .row {
+    gap: 7px;
+  }
+}

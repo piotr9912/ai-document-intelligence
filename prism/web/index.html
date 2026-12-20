@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Prism · Kontrola faktur</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="wrap row">
+      <b
+        ><svg width="35" height="35" viewBox="0 0 36 36">
+          <path fill="#8debd3" d="M1 30 18 2l6 10-11 18z" />
+          <path fill="#ffb881" d="M17 30l9-15 9 15z" /></svg
+        >Prism</b
+      ><span>Document Intelligence</span><small id="ocr">Tryb lokalny</small>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row heading">
+      <div>
+        <div class="eyebrow">FINANSE &nbsp; / &nbsp; ZOBOWIĄZANIA</div>
+        <h1>Kontrola faktur</h1>
+      </div>
+      <div class="row">
+        <button id="pick" class="primary">＋ Wczytaj dokument</button
+        ><input
+          type="file"
+          id="file"
+          accept=".pdf,.jpg,.jpeg,.png"
+          hidden
+        /><button id="export" disabled>Eksportuj Excel (0)</button>
+      </div>
+    </div>
+    <div class="row toolbar">
+      <b>Przykłady</b><button data-kind="invoice">Faktura PDF</button
+      ><button data-kind="scan">Skan PNG</button
+      ><button data-kind="error">Błędna suma</button
+      ><label><input id="force" type="checkbox" /> Wymuś OCR</label
+      ><label title="Tekst dokumentu zostanie wysłany do lokalnej Ollamy"
+        ><input type="checkbox" id="ai" /> Uzupełnij przez Qwen</label
+      >
+    </div>
+    <div id="status" role="status"></div>
+    <div class="cols">
+      <section>
+        <div class="row head">
+          <h2>Dokument źródłowy</h2>
+          <span id="method"></span>
+        </div>
+        <div id="paper"><img id="image" alt="Podgląd dokumentu" hidden /></div>
+        <div class="row foot">
+          <button id="zoom">Powiększ</button
+          ><a id="download" download>Pobierz źródło ↓</a>
+        </div>
+        <details id="details">
+          <summary>Tekst źródłowy i numery wierszy</summary>
+          <ol id="lines"></ol>
+        </details>
+      </section>
+      <section>
+        <div class="row head">
+          <h2>Weryfikacja danych</h2>
+          <span id="badge"></span>
+        </div>
+        <div class="inside">
+          <div id="form"></div>
+          <div id="balance"></div>
+          <label class="review"
+            ><input type="checkbox" id="review" /> Porównałem pola z dokumentem
+            źródłowym</label
+          >
+          <button id="approve" class="primary" disabled>
+            Dodaj do rejestru →
+          </button>
+          <p>
+            Kwoty muszą spełniać warunek netto + VAT = brutto. Kliknij numer
+            wiersza, aby sprawdzić odczyt.
+          </p>
+        </div>
+      </section>
+    </div>
+    <section class="bottom">
+      <div class="row head">
+        <h2>Rejestr sesji</h2>
+        <span id="number">0</span>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Numer</th>
+              <th>Sprzedawca</th>
+              <th>Termin płatności</th>
+              <th>Brutto</th>
+              <th>Waluta</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+      <p id="empty">
+        Tu pojawią się zatwierdzone faktury. Przed zamknięciem karty pobierz
+        Excel.
+      </p>
+    </section>
+    <footer>
+      Prism · Jednostronicowe PDF, PNG i JPG do 5 MB · Dane testowe · Rejestr
+      jest dostępny do odświeżenia karty.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>
